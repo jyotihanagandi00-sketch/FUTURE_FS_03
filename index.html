@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Maison Élara | Interactive Luxury Boutique - Indiranagar, Bengaluru</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #FEF9F0;
+      --sand: #F2E8DC;
+      --charcoal: #2C2B28;
+      --gold: #C6A15B;
+      --dark-gold: #A77C3C;
+      --soft-black: #1E1E1C;
+      --gray: #6B6A67;
+      --white: #FFFFFF;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.03);
+      --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+      --bg-mist: #f5efe8;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fdf9f3 0%, #f8f1e8 100%);
+      color: var(--soft-black);
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* mild background canvas effect */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 40%, rgba(198,161,91,0.03) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--soft-black);
+      padding: 14px 32px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--dark-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(198, 161, 91, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      padding: 12px 28px;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--soft-black);
+    }
+
+    /* navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(254, 249, 240, 0.92);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+      padding: 16px 0;
+      transition: 0.2s;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--charcoal);
+    }
+    .logo span { color: var(--gold); font-weight: 700; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+
+    /* hero */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: 3.4rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--charcoal);
+    }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-desc {
+      margin: 24px 0 32px;
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .hero-badge {
+      background: var(--gold);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+    .hero-img {
+      background: #EADDCB;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      padding: 20px;
+    }
+    .hero-img img {
+      width: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      display: block;
+    }
+
+    section { padding: 80px 0; }
+    .section-title {
+      font-size: 2.2rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 48px;
+      font-size: 0.9rem;
+    }
+
+    /* interactive cards */
+    .offer-grid, .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin-top: 16px;
+    }
+    .offer-card, .product-card {
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .offer-card:hover, .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .offer-card { padding: 32px 24px; text-align: center; }
+    .offer-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; }
+    .product-img {
+      height: 280px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-img { transform: scale(1.02); }
+    .product-info { padding: 20px; }
+    .product-title { font-weight: 700; font-size: 1.2rem; margin-bottom: 6px; }
+    .product-price { color: var(--gold); font-weight: 600; margin-top: 10px; }
+    .product-badge-select {
+      display: inline-block;
+      background: rgba(198,161,91,0.15);
+      padding: 4px 10px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      margin-top: 8px;
+    }
+
+    /* SELECTABLE COLLECTION HIGHLIGHT */
+    .product-card.selected {
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(198,161,91,0.25);
+      transform: scale(1.01);
+    }
+    .selection-feedback {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--dark-gold);
+      background: rgba(198,161,91,0.1);
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .testimonial-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px;
+      flex: 1;
+      min-width: 260px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+    .testimonial-card i { color: var(--gold); font-size: 1.8rem; margin-bottom: 16px; display: block; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      background: white;
+      border-radius: 40px;
+      padding: 48px;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-info i { width: 32px; color: var(--gold); margin-right: 12px; }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      border: 1px solid #e2dcd2;
+      border-radius: 40px;
+      font-family: inherit;
+      background: #fefaf5;
+    }
+    footer {
+      background: var(--charcoal);
+      color: #cfcfca;
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 40px;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 99;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover { transform: scale(1.05); background: #20b859; }
+
+    /* toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--soft-black);
+      color: var(--gold);
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(30,30,28,0.9);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        background: var(--cream);
+        width: 80%;
+        height: 100vh;
+        flex-direction: column;
+        padding: 40px;
+        gap: 32px;
+        transition: 0.3s;
+        box-shadow: 2px 0 12px rgba(0,0,0,0.05);
+      }
+      .nav-links.active { left: 0; }
+      .menu-icon { display: block; }
+      .hero-title { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast-msg" id="toastMsg">✨ Item selected · Ready for styling</div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">MAISON <span>ÉLARA</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#offerings">Offerings</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#contact">Visit</a></li>
+    </ul>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-badge">✦ BOUTIQUE OF THE YEAR 2025 ✦</span>
+      <h1 class="hero-title">Dressed in <em>Quiet</em><br>Luxury.</h1>
+      <p class="hero-desc">Thoughtfully sourced from Paris, Milan & Istanbul. Maison Élara brings European sophistication to Bengaluru women. Experience personal styling, exclusive fabrics, and timeless elegance.</p>
+      <a href="#collection" class="btn-primary">Shop Now →</a>
+      <a href="#contact" class="btn-outline" style="margin-left: 16px;">Book Styling</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=600&h=450&fit=crop" alt="Boutique display">
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section id="offerings">
+  <div class="container">
+    <div class="section-title">Our Signature <span style="color: var(--gold);">Services</span></div>
+    <div class="section-sub">tailored experiences beyond shopping</div>
+    <div class="offer-grid">
+      <div class="offer-card" data-service="personal styling"><div class="offer-icon"><i class="fas fa-user-tie"></i></div><h3>Personal Styling</h3><p>60-min private session with founder Leila. Wardrobe solutions for work, weddings & leisure.</p></div>
+      <div class="offer-card" data-service="alterations"><div class="offer-icon"><i class="fas fa-cut"></i></div><h3>In-House Alterations</h3><p>Complimentary minor alterations on full-price pieces. Perfect fit guaranteed.</p></div>
+      <div class="offer-card" data-service="preorder"><div class="offer-icon"><i class="fas fa-gem"></i></div><h3>Pre-Order Access</h3><p>Be first to see limited-edition drops from Europe before they hit the floor.</p></div>
+      <div class="offer-card" data-service="gift"><div class="offer-icon"><i class="fas fa-gift"></i></div><h3>Gift Curation</h3><p>Thoughtfully selected gift sets with hand-written notes & luxury wrapping.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTABLE COLLECTION (Interactive) -->
+<section id="collection" style="background: rgba(242, 232, 220, 0.5);">
+  <div class="container">
+    <div class="section-title">New Arrivals <span style="color: var(--gold);">SS 2025</span></div>
+    <div class="section-sub">Tap any piece to select & enquire — curated just for you</div>
+    <div class="product-grid" id="productGrid">
+      <div class="product-card" data-product-id="1" data-product-name="Blush Silk Midi Dress" data-price="8500">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&h=500&fit=crop');"></div>
+        <div class="product-info"><div class="product-title">Blush Silk Midi Dress</div><div class="product-price">₹8,500</div><div class="product-badge-select">✨ selectable</div></div>
+      </div>
+      <div class="product-card" data-product-id="2" data-product-name="Onyx Structured Blazer" data-price="12000">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=500&fit=crop');"></div>
+        <div class="product-info"><div class="product-title">Onyx Structured Blazer</div><div class="product-price">₹12,000</div><div class="product-badge-select">✨ selectable</div></div>
+      </div>
+      <div class="product-card" data-product-id="3" data-product-name="Élara Leather Flap Bag" data-price="18500">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=500&fit=crop');"></div>
+        <div class="product-info"><div class="product-title">Élara Leather Flap Bag</div><div class="product-price">₹18,500 <span style="text-decoration:line-through; font-size:0.8rem;">₹22,000</span></div><div class="product-badge-select">✨ selectable</div></div>
+      </div>
+      <div class="product-card" data-product-id="4" data-product-name="Ivory Linen Co-ord Set" data-price="6800">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=500&fit=crop');"></div>
+        <div class="product-info"><div class="product-title">Ivory Linen Co-ord Set</div><div class="product-price">₹6,800 <span style="text-decoration:line-through; font-size:0.8rem;">₹9,500</span></div><div class="product-badge-select">✨ selectable</div></div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 28px;">
+      <div id="selectionStatus" class="selection-feedback" style="background: rgba(198,161,91,0.12);">💎 No item selected. Tap any piece to request personal styling.</div>
+      <button id="requestSelectionBtn" class="btn-primary" style="margin-top: 20px; background: var(--charcoal);">✨ Request Selected Piece →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <span class="hero-badge" style="background:#E6D7C3;">✦ Since 2018 ✦</span>
+      <h2 class="section-title" style="text-align: left;">Curated for <br>Women Who <em style="color:var(--gold)">Know.</em></h2>
+      <p>Maison Élara opened its doors in 2018 with a singular vision: to bring the quiet confidence of European fashion sensibility to Bengaluru's women. Every piece in our store is handpicked by founder Leila Arora during her twice-yearly sourcing trips to Paris, Milan, and Istanbul.</p>
+      <p>We believe clothing is not vanity — it is armour. We believe in fit above all else. And we believe that a woman who dresses well is a woman who has decided the world is worth showing up for.</p>
+      <div style="display: flex; gap: 32px; margin-top: 32px;">
+        <div><strong style="font-size: 1.8rem; color: var(--gold);">7+</strong><br>Years</div>
+        <div><strong style="font-size: 1.8rem; color: var(--gold);">2K+</strong><br>Happy Clients</div>
+        <div><strong style="font-size: 1.8rem; color: var(--gold);">190+</strong><br>Exclusive Pieces</div>
+      </div>
+    </div>
+    <div class="about-img"><img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&h=500&fit=crop" alt="Boutique interior"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background: rgba(255,255,245,0.6);">
+  <div class="container">
+    <div class="section-title">What Our <span style="color: var(--gold);">Clients Say</span></div>
+    <div class="section-sub">real stories, real trust</div>
+    <div class="testimonial-flex">
+      <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>“Leila has an extraordinary eye. I went in for one piece and left with an entire wardrobe vision. My confidence walking into boardrooms has never been the same.”</p><p style="margin-top: 20px; font-weight: 600;">— Shruti Kapoor, CEO</p></div>
+      <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>“The pieces here are genuinely different. You can feel the quality immediately. Worth every rupee and then some.”</p><p style="margin-top: 20px; font-weight: 600;">— Ananya Krishnan, Architect</p></div>
+      <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>“They altered my dress perfectly within 24 hours. The quiet ambience, styling advice — this is the boutique Bengaluru deserved.”</p><p style="margin-top: 20px; font-weight: 600;">— Priyamvada Rao, Doctor</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + LOCATION -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h3 style="font-size: 1.8rem; margin-bottom: 24px;">Visit Our <span style="color: var(--gold);">Boutique</span></h3>
+      <p><i class="fas fa-map-marker-alt"></i> No. 14, 100 Feet Road, Indiranagar, Bengaluru — 560 038</p>
+      <p><i class="fas fa-clock"></i> Tue – Sat: 11:00 AM – 8:00 PM <br> Sunday: 12:00 PM – 6:00 PM <br> Monday: Closed (by appointment)</p>
+      <p><i class="fas fa-phone-alt"></i> +91 98765 12345</p>
+      <p><i class="fas fa-envelope"></i> hello@maisonelara.in</p>
+      <div class="social-icons" style="margin-top: 24px;">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h4>Book a personal styling or enquiry</h4>
+      <form id="contactForm">
+        <input type="text" placeholder="Full name" id="fullName" required>
+        <input type="email" placeholder="Email address" id="emailId" required>
+        <input type="tel" placeholder="Phone number" id="phone">
+        <textarea rows="4" id="messageBox" placeholder="Tell us what you're looking for (occasion, styling, pre-order)"></textarea>
+        <button type="submit" class="btn-primary" style="width: 100%;">Send Message →</button>
+      </form>
+      <p id="formFeedback" style="margin-top: 12px; font-size:0.85rem; color: var(--gold);"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">MAISON <span>ÉLARA</span></div><p style="margin-top: 12px;">Curated luxury boutique in the heart of Indiranagar. Where style meets intention.</p></div>
+      <div><h4>Explore</h4><p><a href="#collection" style="color:#cfcfca; text-decoration:none;">New Arrivals</a></p><p><a href="#offerings" style="color:#cfcfca; text-decoration:none;">Services</a></p><p><a href="#about" style="color:#cfcfca; text-decoration:none;">Our Story</a></p></div>
+      <div><h4>Help</h4><p>Shipping Policy</p><p>Returns & Exchange</p><p>Size Guide</p></div>
+      <div><h4>Connect</h4><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div><p style="margin-top: 16px;">hello@maisonelara.in</p></div>
+    </div>
+    <hr style="border-color: #3d3b36; margin: 24px 0;">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap;"><p>© 2025 Maison Élara — Bengaluru, India. All rights reserved.</p><p>✨ Select your favourite piece & connect with our stylist</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919876512345?text=Hello%20Maison%20%C3%89lara%2C%20I%20would%20like%20to%20know%20about%20the%20collection%20and%20personal%20styling." class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // toast helper
+  function showToast(message, duration = 2500) {
+    const toast = document.getElementById('toastMsg');
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, duration);
+  }
+
+  // ---------- SELECTABLE COLLECTION INTERACTION ----------
+  let currentlySelectedProductId = null;
+  let selectedProductName = '';
+  let selectedPrice = 0;
+  const productCards = document.querySelectorAll('.product-card');
+  const selectionStatusDiv = document.getElementById('selectionStatus');
+
+  function updateSelectionUI() {
+    productCards.forEach(card => {
+      card.classList.remove('selected');
+    });
+    if (currentlySelectedProductId) {
+      const selectedCard = document.querySelector(`.product-card[data-product-id="${currentlySelectedProductId}"]`);
+      if (selectedCard) selectedCard.classList.add('selected');
+      selectionStatusDiv.innerHTML = `💎 SELECTED: ${selectedProductName} · ₹${selectedPrice.toLocaleString('en-IN')} — we'll contact you for styling.`;
+    } else {
+      selectionStatusDiv.innerHTML = `💎 No item selected. Tap any piece to request personal styling.`;
+    }
+  }
+
+  productCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = card.getAttribute('data-product-id');
+      const name = card.getAttribute('data-product-name');
+      const price = parseInt(card.getAttribute('data-price'), 10);
+      if (currentlySelectedProductId === id) {
+        // deselect if same item tapped again
+        currentlySelectedProductId = null;
+        selectedProductName = '';
+        selectedPrice = 0;
+        showToast(`✨ Removed selection`, 1500);
+      } else {
+        currentlySelectedProductId = id;
+        selectedProductName = name;
+        selectedPrice = price;
+        showToast(`✓ Selected: ${name} — ready for enquiry`, 2000);
+      }
+      updateSelectionUI();
+    });
+  });
+
+  // request selected piece button => fill contact form message & scroll
+  const requestBtn = document.getElementById('requestSelectionBtn');
+  const messageTextarea = document.getElementById('messageBox');
+  requestBtn.addEventListener('click', () => {
+    if (!currentlySelectedProductId) {
+      showToast('❌ Please select a piece from our collection first.', 2000);
+      selectionStatusDiv.style.background = 'rgba(184,90,90,0.1)';
+      setTimeout(() => { selectionStatusDiv.style.background = 'rgba(198,161,91,0.12)'; }, 800);
+      return;
+    }
+    const prefillMsg = `Hi Maison Élara, I'm interested in the ${selectedProductName} (₹${selectedPrice.toLocaleString('en-IN')}). I'd love to know more about availability and personal styling options.`;
+    if (messageTextarea) messageTextarea.value = prefillMsg;
+    showToast(`✨ Pre-filled enquiry about ${selectedProductName}. Scroll down & send message.`, 3000);
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // offer cards mini interaction
+  const offerCards = document.querySelectorAll('.offer-card');
+  offerCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const service = card.getAttribute('data-service') || 'service';
+      showToast(`✨ Learn more about ${service}. Visit boutique or WhatsApp us.`, 2000);
+    });
+  });
+
+  // mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+  // contact form submit
+  const contactForm = document.getElementById('contactForm');
+  const feedbackSpan = document.getElementById('formFeedback');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('emailId').value.trim();
+    if (!name || !email) {
+      feedbackSpan.innerText = '❌ Please enter name and email.';
+      feedbackSpan.style.color = '#b85a5a';
+      return;
+    }
+    let selectedInfo = '';
+    if (currentlySelectedProductId) {
+      selectedInfo = ` [Selected: ${selectedProductName} - ₹${selectedPrice}] `;
+    }
+    feedbackSpan.innerHTML = `✨ Thank you ${name}! We'll reach out within 24 hours.${selectedInfo} Welcome to Maison Élara.`;
+    feedbackSpan.style.color = '#C6A15B';
+    console.log(`Lead: ${name}, ${email}, selected: ${selectedProductName || 'none'}`);
+    contactForm.reset();
+    if (messageTextarea) messageTextarea.value = '';
+    currentlySelectedProductId = null;
+    selectedProductName = '';
+    selectedPrice = 0;
+    updateSelectionUI();
+    setTimeout(() => { feedbackSpan.innerHTML = ''; }, 5000);
+  });
+
+  // Navbar smooth + scroll shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('.navbar');
+    if (window.scrollY > 20) nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.05)';
+    else nav.style.boxShadow = 'none';
+  });
+
+  // subtle click on testimonial for interactivity
+  document.querySelectorAll('.testimonial-card').forEach(card => {
+    card.addEventListener('click', () => showToast('❤️ Real client story — book a visit today', 1800));
+  });
+</script>
+</body>
+</html>
